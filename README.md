@@ -25,7 +25,10 @@ Choose an adapter, then enter the new address as 12 hexadecimal digits without s
 
 - Some adapters and drivers do not allow the address to be changed.
 - There is no restore command. Note the original address before changing it. To undo a change, clear the "Network Address" setting in the adapter's advanced properties.
-- The C++ version in `src/cpp` is a placeholder that does not change anything yet. See [docs/cpp_setup.md](docs/cpp_setup.md) to build it.
+
+## Hyper-V helper
+
+`src/python/setup_hyperv.py` is a separate script that enables Hyper-V. Changing a MAC address does not need it.
 
 ## Responsible use
 
