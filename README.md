@@ -1,13 +1,13 @@
 # MAC Address Changer
 
-A command-line tool that changes the MAC address of a network adapter on Windows, written in Python.
+A command-line Python tool that changes the MAC address of a network adapter on Windows, and puts the original back.
 
-It lists the physical adapters, writes the new address to the adapter's `NetworkAddress` registry value, restarts the adapter and checks that the change took effect. For wireless adapters it sets the locally administered bit, which Windows requires.
+It lists the physical adapters, writes the new address to the adapter's `NetworkAddress` registry value, restarts the adapter and checks that Windows reports the new address.
 
 ## Requirements
 
-- Windows
-- Python 3 with the `wmi` package
+- Windows 10 or 11
+- Python 3.10 or newer, with nothing else to install
 - Administrator rights (the script asks for them)
 
 ## Usage
@@ -15,20 +15,31 @@ It lists the physical adapters, writes the new address to the adapter's `Network
 ```bash
 git clone https://github.com/PeterBredell/MacAddressChanger.git
 cd MacAddressChanger
-pip install wmi
-python src/python/macchanger.py
+python macchanger.py
 ```
 
-Choose an adapter, then enter the new address as 12 hexadecimal digits without separators, for example `02A1B2C3D4E5`. The connection drops briefly while the adapter restarts.
+Choose an adapter, then enter one of these:
+
+| Enter | Result |
+| --- | --- |
+| An address such as `02-A1-B2-C3-D4-E5` | Uses that address. Colons, dashes, dots or no separators all work. |
+| `random` | Uses a random, locally administered address |
+| `restore` | Goes back to the address built into the adapter |
+
+The connection drops for a moment while the adapter restarts.
 
 ## Limitations
 
-- Some adapters and drivers do not allow the address to be changed.
-- There is no restore command. Note the original address before changing it. To undo a change, clear the "Network Address" setting in the adapter's advanced properties.
+- Some adapters and drivers do not allow the address to be changed. The tool tells you when that happens, and `restore` removes the setting.
+- On Wi-Fi, Windows accepts only locally administered addresses. The tool sets that bit for you and shows the address it used.
 
-## Hyper-V helper
+## Tests
 
-`src/python/setup_hyperv.py` is a separate script that enables Hyper-V. Changing a MAC address does not need it.
+```bash
+python -m unittest
+```
+
+They cover the address handling and do not touch your adapters.
 
 ## Responsible use
 
